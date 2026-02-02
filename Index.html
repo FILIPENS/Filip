@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla Julci 💖</title>
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffccd5, #ffe6eb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            max-width: 350px;
+            width: 90%;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 14px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="question">Julciu… 💕<br>Czy zostaniesz moją walentynką?</h1>
+    <button id="yes">Tak 💖</button>
+    <button id="no">Nie 🙈</button>
+</div>
+
+<script>
+    let noClicks = 0;
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const question = document.getElementById("question");
+
+    noBtn.addEventListener("click", () => {
+        noClicks++;
+        question.textContent = "Julciu… na pewno? 😏";
+
+        let size = 20 + noClicks * 6;
+        yesBtn.style.fontSize = size + "px";
+        yesBtn.style.padding = (14 + noClicks * 3) + "px " + (30 + noClicks * 6) + "px";
+
+        if (noClicks >= 10) {
+            noBtn.remove();
+            question.textContent = "Wiedziałem, że się zgodzisz 😍";
+        }
+    });
+
+    yesBtn.addEventListener("click", () => {
+        question.innerHTML = "YAAAY! 💘<br>Najlepsza walentynka na świecie 🥰";
+        noBtn?.remove();
+        yesBtn.style.fontSize = "42px";
+
+        // CONFETTI 🎉
+        confetti({
+            particleCount: 200,
+            spread: 80,
+            origin: { y: 0.6 }
+        });
+    });
+</script>
+
+</body>
+</html>
